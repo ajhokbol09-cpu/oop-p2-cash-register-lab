@@ -1,5 +1,24 @@
 # Object Oriented Programming (OOP) Part 2 - Cash Register Lab
 
+## CashRegister
+
+The `CashRegister` class tracks a running total, item quantities, and previous transactions. Set a percentage discount when creating the register, add items with an optional quantity, apply the discount, or void the most recent transaction. Discounts must be integers from 0 to 100.
+
+```python
+from lib.cash_register import CashRegister
+
+register = CashRegister(discount=20)
+register.add_item("book", 10.00, quantity=2)
+register.apply_discount()
+register.void_last_transaction()
+```
+
+Run the test suite with:
+
+```bash
+pipenv run python3 -m pytest -q
+```
+
 Now that we’ve discussed more about object oriented design philosophies and techniques like decorators we will be looking at building more complex objects. In this case we will be building a cash register object to simulate different functions of a cash register for an e-commerce site. 
 
 ## Tools & Resources
