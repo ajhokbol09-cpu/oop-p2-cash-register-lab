@@ -20,6 +20,20 @@ class TestCashRegister:
         assert(self.cash_register.discount == 0)
         assert(self.cash_register_with_discount.discount == 20)
 
+    def test_discount_validation(self, capsys):
+        register = CashRegister()
+        register.discount = 100
+        assert register.discount == 100
+        register.discount = 0
+        assert register.discount == 0
+        register.discount = 20
+        register.discount = 101
+        register.discount = 20.5
+        assert capsys.readouterr().out == (
+            "Not valid discount\nNot valid discount\n"
+        )
+        assert register.discount == 20
+
     def test_total_attribute(self):
         '''sets an instance variable total to zero on initialization.'''
         assert(self.cash_register.total == 0)
@@ -116,4 +130,13 @@ class TestCashRegister:
       self.cash_register.void_last_transaction() 
       assert(self.cash_register.total == 0.0)
       self.reset_register_totals()
+
+    def test_void_last_transaction_after_discount(self):
+        '''subtracts the discounted transaction amount from the total.'''
+        register = CashRegister(20)
+        register.add_item("book", 10)
+        register.apply_discount()
+        register.void_last_transaction()
+        assert(register.total == 0.0)
+        assert(register.items == [])
       
